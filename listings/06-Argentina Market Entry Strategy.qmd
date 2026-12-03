@@ -1,0 +1,33 @@
+---
+title: "Argentina Market Entry Strategy"
+image: "../images/covers/argentina.png"
+categories: [International Marketing, Market Entry]
+index: 4
+---
+
+#### **Overview**
+This team project developed a global marketing strategy for a mid-priced everyday comfort sneaker entering the Argentine apparel and footwear market. I researched the macro-environment, covering the economic, political, legal, and cultural factors that shape how a foreign brand can operate there, and translated those findings into the constraints and recommendations the team built its entry strategy and positioning around.
+
+::: {.columns}
+::: {.column width="50%"}
+#### **Learning Outcomes**
+- Assess a foreign market's economic, political, legal, and cultural conditions.
+- Identify how macro-environment factors constrain market entry decisions.
+- Adapt product positioning and pricing to a non-U.S. consumer.
+- Build a market entry recommendation from country-level research.
+- Present international strategy findings to a business audience.
+:::
+::: {.column width="50%"}
+#### **Key Skills Gained**
+- International market research
+- Macro-environment (PESTEL) analysis
+- Market entry strategy
+- Cross-cultural positioning
+- Country risk assessment
+:::
+:::
+
+#### **View the Deck**
+<iframe src="../files/argentina-market-entry-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](../files/argentina-market-entry-strategy.pdf)

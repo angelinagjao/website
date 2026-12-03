@@ -1,89 +1,180 @@
 /*-------------------------------------------------
-  Generic SCSS Starter
-  Replace the sample values with your own brand
+  Cal Poly Pomona themed palette
+  Colors from the CPP Brand Design Toolkit
+  https://www.cpp.edu/brand/toolkits/design.shtml
 --------------------------------------------------*/
 
 /*-- scss:defaults --*/
 
-// ── Brand Palette ────────────────────────────────
-$color-primary:   #123456;  // ← Replace with brand primary
-$color-secondary: #ABCDEF;  // ← Replace with brand secondary
+// ── CPP Brand Palette ────────────────────────────
+$cpp-green:   #005030;  // Primary
+$cpp-gold:    #FFB81C;  // Primary
 
-// Optional accent & neutral tones
-$accent-1:  #FF7F00;  // e.g., highlight / link
-$accent-2:  #A6CE6E;  // e.g., success
-$neutral-0: #FFFFFF;  // light / backgrounds
-$neutral-1: #F5F5F5;  // eggshell / subtle sections
-$neutral-9: #121212;  // near-black text
+$avocado:     #A4D65E;  // Secondary
+$citrus:      #FF7500;  // Secondary
+$teal:        #00838A;  // Secondary
+$rose:        #B52B4C;  // Secondary
+$bay-brown:   #CFBAB0;  // Secondary
+$eggshell:    #F2EEE8;  // Secondary
+$cpp-black:   #121212;  // Secondary
+$white:       #FFFFFF;  // Secondary
+
+// Derived tones
+$green-dark:  darken($cpp-green, 4%);
+$green-light: lighten($cpp-green, 10%);
 
 // ── Typography ──────────────────────────────────
-$font-primary:    Arial, sans-serif;
-$font-secondary:  Georgia, serif;
-$font-body:       $font-primary;
+$font-primary:   "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-secondary: Georgia, "Times New Roman", serif;
+$font-body:      $font-primary;
 
-// ── Derived / utility variables ─────────────────
-$color-secondary-dark: darken($color-secondary, 10%);
+// ── Bootstrap overrides (drive navbar, links, buttons) ──
+$primary:          $cpp-green;
+$secondary:        $cpp-gold;
+$body-bg:          $white;
+$body-color:       $cpp-black;
+
+$link-color:       $cpp-green;
+$link-hover-color: $teal;
+
+$navbar-bg:        $cpp-green;
+$navbar-fg:        $white;
+$navbar-hl:        $cpp-gold;
+
+$footer-bg:        $eggshell;
+$footer-fg:        $cpp-black;
 
 /*-- scss:rules --*/
 
-/* Global body styles */
 body {
   font-family: $font-body;
-  color: $neutral-9;
-  background-color: $neutral-1;
-  margin: 0;
-  padding: 0;
+  color: $body-color;
+  background-color: $white;
+  line-height: 1.6;
 }
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
   font-family: $font-primary;
-  font-weight: bold;
-  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-h1 { color: $color-primary;   }
-h2 { color: $color-secondary-dark; }
-h3 { color: $accent-1;        }
+h1 {
+  color: $cpp-green;
+  border-bottom: 4px solid $cpp-gold;
+  padding-bottom: 0.3em;
+  margin-bottom: 0.7em;
+}
 
-/* Paragraphs */
-p {
-  font-size: 1em;
-  line-height: 1.5;
-  color: $neutral-9;
+h2 {
+  color: $cpp-green;
+  margin-top: 2rem;
+}
+
+h3, h4 {
+  color: $teal;
 }
 
 /* Links */
 a {
-  color: $accent-1;
+  color: $cpp-green;
   text-decoration: none;
+  border-bottom: 1px solid rgba($cpp-gold, 0.6);
+  transition: color 0.15s ease, border-color 0.15s ease;
 
   &:hover {
-    text-decoration: underline;
+    color: $teal;
+    border-bottom-color: $teal;
   }
+}
+
+/* Navbar links shouldn't get the gold underline */
+.navbar a {
+  border-bottom: none;
+}
+
+/* Horizontal rules become a subtle gold divider */
+hr {
+  border: none;
+  border-top: 2px solid rgba($cpp-gold, 0.5);
+  margin: 2.5rem 0;
+}
+
+/* Listing grid cards */
+.quarto-grid-item {
+  border: 1px solid $bay-brown;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba($cpp-green, 0.18);
+    transform: translateY(-3px);
+  }
+
+  .card-title {
+    color: $cpp-green;
+  }
+}
+
+/* Category pills on listings */
+.quarto-category,
+.listing-category {
+  background-color: rgba($cpp-green, 0.08);
+  color: $cpp-green;
+  border: 1px solid rgba($cpp-green, 0.25);
+  border-radius: 999px;
+  padding: 0.15em 0.7em;
+  font-size: 0.8em;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 4px solid $cpp-gold;
+  background-color: $eggshell;
+  padding: 0.8em 1.2em;
+  color: $cpp-black;
 }
 
 /* Code blocks */
 pre code {
-  background: $neutral-9;
-  color: $color-secondary;
-  font-size: 1em;
+  background: $cpp-black;
+  color: $avocado;
+  font-size: 0.92em;
   padding: 0.9em 1.1em;
-  border-radius: 5px;
-  border: 2px solid $accent-2;
+  border-radius: 6px;
+  border-left: 4px solid $cpp-gold;
   overflow-x: auto;
 }
 
-/* Highlight utility */
+/* Inline highlight utility (used on the home page) */
 .highlight {
-  background-color: $accent-1;
-  color: $neutral-0;
-  padding: 0.2em 0.4em;
+  background-color: $cpp-gold;
+  color: $cpp-black;
+  padding: 0.15em 0.4em;
   border-radius: 0.2em;
+  font-weight: 600;
 }
 
-/* Example animation (optional) */
-@keyframes progressColor {
-  0%   { background-color: $color-primary;   }
-  100% { background-color: $color-secondary; }
+/* Table of contents */
+#TOC a,
+.sidebar a {
+  border-bottom: none;
+  color: $cpp-black;
+
+  &:hover,
+  &.active {
+    color: $cpp-green;
+  }
+}
+
+/* Tables */
+table thead {
+  background-color: $cpp-green;
+  color: $white;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: $eggshell;
 }

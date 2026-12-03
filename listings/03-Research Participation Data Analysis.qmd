@@ -1,6 +1,6 @@
 ---
 title: "Research Participation Data Analysis"
-image: "https://placehold.co/600x400?text=Market+Mappers"
+image: "../images/covers/research.png"
 categories: [Data Analysis, R, Data Visualization, Marketing Research]
 index: 3
 ---

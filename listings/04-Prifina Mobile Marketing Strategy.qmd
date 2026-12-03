@@ -1,0 +1,33 @@
+---
+title: "Prifina Mobile Marketing Strategy"
+image: "../images/covers/prifina.png"
+categories: [Mobile Marketing, Messaging Strategy, Client Project]
+index: 6
+---
+
+#### **Overview**
+This team project developed an upper-funnel mobile marketing plan for Prifina, a personal AI and digital twin company built around the idea that individuals should control their own data. My team owned the messaging channel (SMS, RCS, and OTT platforms) and built the opt-in flows, message sequences, and consent management the strategy runs on, then showed how messaging hands off to email, social, and mobile-enabled print. The plan was written as an executive pitch for Prifina's leadership.
+
+::: {.columns}
+::: {.column width="50%"}
+#### **Learning Outcomes**
+- Build a channel-specific mobile strategy for a real client and defend it.
+- Apply the regulations governing messaging, including TCPA, CTIA guidelines, and 10DLC registration.
+- Treat consent and privacy as a brand strength rather than a compliance checkbox.
+- Map a customer journey across awareness, consideration, and conversion.
+- Set KPIs and a budget against sourced industry benchmarks.
+:::
+::: {.column width="50%"}
+#### **Key Skills Gained**
+- Mobile messaging strategy (SMS, RCS, OTT)
+- Opt-in and consent management
+- Regulatory compliance research
+- Customer journey mapping
+- Cross-channel campaign integration
+:::
+:::
+
+#### **View the Deck**
+<iframe src="../files/prifina-messaging-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](../files/prifina-messaging-strategy.pdf)

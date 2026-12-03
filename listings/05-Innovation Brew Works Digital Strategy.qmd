@@ -1,0 +1,33 @@
+---
+title: "Innovation Brew Works Digital Strategy"
+image: "../images/covers/brewworks.png"
+categories: [Digital Marketing, Google Analytics, SEO]
+index: 5
+---
+
+#### **Overview**
+This team project built a digital marketing strategy for Innovation Brew Works, a brewpub on the Cal Poly Pomona campus. I owned the current state analysis and market research: auditing the business across eight digital channels, benchmarking four local competitors, and defining the customer segments and positioning the rest of the strategy was built on. The team's recommendations centered on fixing mobile ordering, with one-year targets for online pickup, email list growth, and review ratings.
+
+::: {.columns}
+::: {.column width="50%"}
+#### **Learning Outcomes**
+- Audit a real business across website, SEO, social, email, reviews, and paid channels.
+- Benchmark competitors on digital presence and content consistency.
+- Define distinct customer segments and select a primary target market.
+- Read analytics data to locate where users drop out of a conversion funnel.
+- Tie channel recommendations to measurable one-year targets.
+:::
+::: {.column width="50%"}
+#### **Key Skills Gained**
+- Digital channel auditing
+- Google Analytics (GA4)
+- Competitive benchmarking
+- Segmentation and positioning
+- Local market and industry research
+:::
+:::
+
+#### **View the Deck**
+<iframe src="../files/innovation-brew-works-digital-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](../files/innovation-brew-works-digital-strategy.pdf)

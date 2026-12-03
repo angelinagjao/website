@@ -1,6 +1,6 @@
 ---
 title: "JPMorgan Chase Interim Management Report"
-image: "https://placehold.co/600x400?text=JPMorgan+Chase"
+image: "../images/covers/jpmorgan.png"
 categories: [Strategic Analysis, SWOT, Business Research, Financial Services]
 index: 2
 ---
