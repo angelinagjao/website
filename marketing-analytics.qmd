@@ -1,5 +1,6 @@
 ---
 title: "Marketing Analytics"
+image: images/og-card.png
 listing: 
   contents: listings
   type: grid

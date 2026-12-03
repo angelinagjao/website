@@ -3,6 +3,12 @@ project:
 
 website:
   title: "Angelina Jao"
+  site-url: https://angelinagjao.github.io/website
+  description: "Marketing Management student at Cal Poly Pomona. Mobile marketing, digital strategy, and analytics projects."
+  favicon: images/favicon.png
+  image: images/og-card.png
+  open-graph: true
+  twitter-card: true
   navbar:
     left:
       - text: "Home"

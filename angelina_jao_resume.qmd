@@ -83,6 +83,10 @@ format:
 Baldwin Park, CA &ensp;|&ensp; 909-266-4881 &ensp;|&ensp; [angelinagjao@gmail.com](mailto:angelinagjao@gmail.com) &ensp;|&ensp; [LinkedIn](http://linkedin.com/in/angelina-g-jao) &ensp;|&ensp; [GitHub](http://github.com/angelinagjao)
 :::
 
+::: {style="text-align:center; margin-bottom:1.5rem;"}
+[**Download this résumé (PDF)**](files/angelina-jao-resume.pdf)
+:::
+
 ---
 
 ## Education
