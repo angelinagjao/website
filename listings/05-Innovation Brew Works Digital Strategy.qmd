@@ -1,6 +1,6 @@
 ---
 title: "Innovation Brew Works Digital Strategy"
-image: "https://placehold.co/600x400?text=Innovation+Brew+Works"
+image: "../images/covers/brewworks.png"
 categories: [Digital Marketing, Google Analytics, SEO]
 index: 5
 ---

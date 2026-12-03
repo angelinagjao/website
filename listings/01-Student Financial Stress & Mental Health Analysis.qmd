@@ -1,6 +1,6 @@
 ---
 title: "Student Financial Stress & Mental Health Analysis"
-image: "https://placehold.co/600x400?text=Silent+Struggles"
+image: "../images/covers/financial.png"
 categories: [Research, Survey Analysis, Student Wellbeing, Data Collection]
 index: 1
 ---

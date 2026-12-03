@@ -1,6 +1,6 @@
 ---
 title: "Argentina Market Entry Strategy"
-image: "https://placehold.co/600x400?text=Argentina+Market+Entry"
+image: "../images/covers/argentina.png"
 categories: [International Marketing, Market Entry]
 index: 4
 ---

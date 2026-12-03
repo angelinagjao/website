@@ -1,6 +1,6 @@
 ---
 title: "Prifina Mobile Marketing Strategy"
-image: "https://placehold.co/600x400?text=Prifina"
+image: "../images/covers/prifina.png"
 categories: [Mobile Marketing, Messaging Strategy, Client Project]
 index: 6
 ---
