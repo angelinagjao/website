@@ -139,8 +139,11 @@ GPA: 3.43 | Dean's List: Spring 2025, Fall 2025, Spring 2026
 **Student Learning Outcomes Research** &emsp; *Spring 2026*  
 *Market Analysis & Control | Role: Data Analyst & Presenter*
 
-- Cleaned and analyzed a Cal Poly Pomona student dataset in R (tidyverse, ggplot2) to test how demographics relate to learning outcomes from marketing research participation, building a composite measure with Cronbach's alpha = .93.
-- Translated the findings into business implications and recommendations, presenting results through a published RevealJS site.
+- Analyzed a Cal Poly Pomona student survey in R (tidyverse, ggplot2) across five demographic research questions, cleaning to an 862-response usable sample and building a composite learning measure from five Likert items with Cronbach's alpha = .93.
+- Owned the student-major analysis, running a one-way ANOVA across 10 majors and finding that major did not meaningfully predict learning from research participation.
+- Published the full analysis as an interactive RevealJS site with folded code, charts, and summary tables.
+
+[View the presentation](data/student-learning-outcomes.html) &ensp;|&ensp; [View the source (.qmd)](files/student-learning-outcomes-source.qmd.txt)
 
 ---
 

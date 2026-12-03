@@ -26,3 +26,8 @@ This collaborative group project analyzed research participation data using R an
 - Team-based data analysis
 :::
 :::
+
+#### **View the Presentation**
+<iframe src="../data/student-learning-outcomes.html" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Open the presentation in a new tab](../data/student-learning-outcomes.html) &ensp;|&ensp; [View the source (.qmd)](../files/student-learning-outcomes-source.qmd.txt)
