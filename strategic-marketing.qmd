@@ -83,7 +83,7 @@ For this research project, I collaborated with a team to analyze a CPP student d
 
 Below is an embedded demonstration of the interactive RevealJS:
 
-<iframe src="data/TRI SEO Comparison.html" width="100%" height="600px" style="border: none;"></iframe>
+<iframe src="data/student-learning-outcomes.html" width="100%" height="600px" style="border: none;"></iframe>
 
 ---
 

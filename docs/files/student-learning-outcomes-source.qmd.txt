@@ -1,0 +1,1489 @@
+---
+title: "The Impact of Demographic Factors on Student Learning Outcomes"
+author: "Angelina Jao, Kris Huang, Nicole Bewley-Hudson, Nina Puckett, Paola Garcia"
+institute: "IBM 3202.01-1, Professor Jae Jung, Cal Poly Pomona"
+date: today
+format: 
+  revealjs:
+    theme: serif
+    width: 1600
+    height: 900
+    footer: "IBM 3202.01-1 Group 2 Project"
+    logo: "cpp_cba_logo.png"
+    transition: slide
+    transition-speed: default
+    incremental: false
+    toc: true
+    toc-depth: 1
+    toc-title: "Table of Contents"
+    slide-number: true
+    scrollable: true
+    smaller: true
+    code-fold: false
+    code-overflow: wrap
+    number-sections: false
+    number-depth: 5
+    embed-resources: true
+    css: styles.css
+    center: false
+editor: visual
+execute: 
+  echo: true
+  freeze: auto
+---
+
+# Introduction
+
+## Problem Definition
+
+The amount of learning from research participation varies from person to person and different demographic groups may learn different amounts. We would like to find out how much students have learned from research participation based on their demographics.
+
+## Research Objectives
+
+This study is guided by the following research questions:
+
+-   To examine how much each demographic learns from research participation.
+
+-   To analyze differences in learning outcomes across demographic groups.
+
+-   To see if there are relationships between specific demographic variables and learning from research participation.
+
+-   To provide insights that can help improve research participation overall.
+
+## Importance of the Research
+
+Understanding how much people of different demographics learned from research participation is important because it:
+
+-   Helps researchers tailor their strategies to diverse participant populations.
+
+-   Identifies potential inequalities in education.
+
+-   Supports data-driven decision-making in schools and institutions.
+
+-   Improves overall student success and engagement.
+
+## Population
+
+The population we draw our data from consists of Cal Poly Pomona students who answered a survey, according to the SPSS file we were provided. The population categories we will be utilizing are related to demographics. They include:
+
+-   Gender
+
+-   Age
+
+-   Race/Ethnicity
+
+-   Country of Birth
+
+-   Student Major
+
+## Data Collection
+
+The data from the file was collected via survey in 2019. The variables of the collected data include many things relating to studies, such as how much research participation helps in marketing research, how good the research participation experience is, and how comfortable the learning environment is.
+
+## Data Wrangling + Final Usable Sample Decision Process
+
+:::::::: columns
+:::: {.column width="47.5%"}
+### Loading Packages
+
+::: modern-card
+```{r}
+#| label: package-loading
+library(tidyverse)
+library(ggplot2)
+library(ggridges)
+library(haven)
+library(labelled)
+library(dplyr)
+library(sjPlot)
+library(janitor)
+library(gt)
+library(knitr)
+theme_set(theme_minimal())
+```
+:::
+::::
+
+::: {.column width="5%"}
+:::
+
+:::: {.column width="47.5%"}
+### Reading the SPSS file
+
+::: modern-card
+```{r, results='hide'}
+data <- read_sav("RPE - Combined-2019-12-19.sav")
+
+view_df(data)
+```
+:::
+::::
+::::::::
+
+<br>
+
+::::: columns
+:::: {.column width="47.5%"}
+### Creating the Dependent Value
+
+::: modern-card
+```{r}
+data <- data |>
+  mutate(
+    learning_score = (
+      Help_G_MR +
+      Help_G_MR_be +
+      Help_mktg_concept +
+      Learn_mktg_alot +
+      Enhanced_mktg_know
+    ) / 5
+  )
+
+# Check the variable exists
+names(data)
+head(data$learning_score) #Preview values
+```
+:::
+::::
+:::::
+
+## Data Wrangling + Final Usable Sample Decision Process (cont.)
+
+We will wrangle the data depending on the Independent Variable we're using for each RQ.
+
+For our Sample Decision Process, we discussed and decided which variables of the students would compare well as Dependent and Independent Variables, deciding to compare the amount of learning as the DV and different demographic categories as the IVs. We then picked out the variables from the SPSS file that best relate to amount of learning, combined them into a single variable called **learning_score**, and changed the survey data from Likert Scale responses to average scores based on the responses given by the respondents in each of the 5 variables. The usable sample consists of students having their amount of learning from research participation based on their demographic traits.
+
+## Operationalization of the Scale (All RQs)
+
+Perceived learning was measured using five survey items:
+
+-   `help_g_mr`
+-   `help_g_mr_be`
+-   `help_mktg_concept`
+-   `learn_mktg_alot`
+-   `enhanced_mktg_know`
+
+::: insight
+These items were:
+
+-   Measured on a **1–7 Likert scale**
+-   Averaged to create a composite variable: `learning_score`
+
+Reliability analysis showed:
+
+-   **Cronbach’s α = 0.93**, indicating excellent internal consistency, so we can confidently use it in our analysis.
+:::
+
+## Sample Characteristics
+
+The main characteristics of our sample is that the respondents are students at Cal Poly Pomona who responded to a survey and are of varying demographic factors, including Gender, Age, Race/Ethnicity, Country of Origin, and Culture. Depending on which kind of demographic we are measuring, the results we get may vary.
+
+## Research Questions/Hypotheses
+
+These are our Research Questions/Hypotheses:
+
+1.  **RQ1:** Does the amount of learning from research participation differ by gender?
+
+2.  **RQ2:** What is the relationship between students’ age and the amount of learning from research participation?
+
+3.  **RQ3:** Does the amount of learning from research participation differ across racial/ethnic groups?
+
+4.  **RQ4:** Does the amount of learning from research participation differ by country of birth?
+
+5.  **RQ5:** Does the amount of learning from research participation differ by cultural identification?
+
+# RQ1: Does the amount of learning from research participation differ by gender?
+
+## Reading and Printing Data
+
+::: modern-card
+```{r}
+#| label: data-loading-RQ1
+dataRQ1 <- read_sav("RPE - Combined-2019-12-19.sav")
+dataRQ1 <- dataRQ1 |> clean_names() # clean column 
+dataRQ1
+```
+:::
+
+## Data Structure and Summary
+
+::: modern-card
+```{r}
+#| label: data-structure
+
+#str(dataRQ1)
+#summary(dataRQ1)
+#glimpse(dataRQ1)
+```
+:::
+
+::: modern-card
+```{r}
+#| label: data-dictionary-RQ1
+
+# Data Dictionary
+view_df(dataRQ1)
+```
+:::
+
+## Research Question
+
+::: section-card
+RQ1: Does the amount of learning from research participation differ by gender?
+:::
+
+::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+[Independent Variable]{.tag}
+
+-   Gender
+-   Operationalized by gender (Gender_1,2 (M,F))
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+[Dependent Variable]{.tag}
+
+-   Amount of learning from research participation
+-   Operationalized by `help_g_mr`, `help_g_mr_be`, `help_mktg_concept`, `learn_mktg_alot`, and `enhance_mktg_know`
+:::
+::::
+:::::::
+
+------------------------------------------------------------------------
+
+## **Data Wrangling**
+
+### **Var 1: Gender**
+
+::: modern-card
+```{r}
+dataRQ1 |>
+  count(gender)
+
+# Create a new variable by re-categorizing gender variable by converting it to a factor with "Male"/"Female" labels
+
+dataRQ1 <- dataRQ1 |>
+  mutate(gender_cat = factor(gender, levels = c(1, 2), labels = c("Male", "Female")))
+
+dataRQ1 |> 
+  count(gender_cat)
+```
+:::
+
+<br>
+
+### **Var 2–6: Learning Items**
+
+::: modern-card
+Checked distributions using `count()` to understand response patterns.
+:::
+
+<br>
+
+### **Composite Variable: Learning Score**
+
+::: modern-card
+```{r}
+dataRQ1 <- dataRQ1 |>
+  mutate(
+    learning_score = (
+      help_g_mr +
+      help_g_mr_be +
+      help_mktg_concept +
+      learn_mktg_alot +
+      enhanced_mktg_know
+    ) / 5
+  )
+```
+:::
+
+## **Data Visualization**
+
+Compare learning by gender
+
+```{r}
+#| code-fold: true
+
+dataRQ1 |>
+  ggplot(aes(x = gender_cat, y = learning_score, color = gender_cat)) +
+  geom_jitter(width = 0.15, alpha = 0.4) +
+  
+  # mean point
+  stat_summary(fun = mean, geom = "point", size = 4, color = "black") +
+  
+  # mean label
+  stat_summary(
+    fun = mean,
+    geom = "text",
+    aes(label = round(..y.., 2)),
+    vjust = -1,
+    color = "black"
+  ) +
+  
+  labs(
+    title = "Perceived Learning by Gender",
+    x = "Gender",
+    y = "Learning Score"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+This helps visually assess differences in central tendency and spread.
+
+------------------------------------------------------------------------
+
+## **Modeling**
+
+### **Independent samples t-test**
+
+::: modern-card
+```{r}
+t.test(learning_score ~ gender_cat, data = dataRQ1)
+```
+:::
+
+::: insight
+This tests whether the mean learning score differs between males and females.
+:::
+
+------------------------------------------------------------------------
+
+## **Summary Findings (RQ1)**
+
+::: section-card
+-   The perceived learning scale showed **excellent reliability** (α = .93), so the five items were averaged into a single `learning_score`.
+
+-   Descriptively, both groups reported **similar and moderately high learning**:
+
+    -   Male: *M = 4.78*
+
+    -   Female: *M = 4.87*
+
+-   An independent samples t-test found **no statistically significant difference** in learning by gender:\
+
+    *t*(837.52) = -1.10, *p* = .27
+
+-   The 95% confidence interval \[−0.24,0.07\]\[-0.24, 0.07\]\[−0.24,0.07\] includes zero, indicating **no meaningful difference**.
+
+-   The visualization supports this: the distributions **overlap heavily**, and the means are nearly identical.
+:::
+
+------------------------------------------------------------------------
+
+## **Conclusion (RQ1)**
+
+::: conclusion-card
+There is **no evidence that perceived learning differs by gender**. Both male and female participants report **similar levels of learning** from research participation.
+:::
+
+# RQ2: What is the relationship between students’ age and the amount of learning from research participation?
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(haven)
+library(psych)
+library(broom)
+library(knitr)
+```
+
+```{r}
+#| label: read-data
+#| include: false
+
+dataRQ2 <- read_sav("RPE - Combined-2019-12-19.sav")
+```
+
+```{r}
+#| label: create-learning-score
+#| include: false
+
+rq2_data <- dataRQ2 |>
+  mutate(
+    age = YOURAGE,
+    learning_score = (
+      Help_G_MR +
+      Help_G_MR_be +
+      Help_mktg_concept +
+      Learn_mktg_alot +
+      Enhanced_mktg_know
+    ) / 5
+  )
+```
+
+```{r}
+#| label: keep-usable-sample
+#| include: false
+
+rq2_data <- rq2_data |>
+  filter(!is.na(age), !is.na(learning_score))
+```
+
+```{r}
+#| label: alpha-check
+#| include: false
+
+alpha_result <- psych::alpha(
+  rq2_data |>
+    select(
+      Help_G_MR,
+      Help_G_MR_be,
+      Help_mktg_concept,
+      Learn_mktg_alot,
+      Enhanced_mktg_know
+    )
+)
+```
+
+## Data Wrangling Process
+
+Import Data\
+↓\
+Convert `YOURAGE` → `age`\
+↓\
+Create `learning_score` (5-item average)\
+↓\
+Remove missing values
+
+<br>
+
+::: {.callout-note appearance="simple"}
+**Result:** Clean dataset ready for analysis
+:::
+
+## Variables and Operationalization of the Scale
+
+-   **Independent variable:** student age (`YOURAGE`, renamed to `age`).
+-   **Dependent variable:** `learning_score`.
+-   `learning_score` is the average of five learning-related items:
+    -   `Help_G_MR`
+    -   `Help_G_MR_be`
+    -   `Help_mktg_concept`
+    -   `Learn_mktg_alot`
+    -   `Enhanced_mktg_know`
+
+------------------------------------------------------------------------
+
+## Final Sample Overview
+
+:::::: columns
+::: {.column width="33%"}
+### Participants
+
+[862]{style="font-size: 2.8em; color: #2E7D32; font-weight:700;"}
+
+**After cleaning**, the analysis retained a large usable sample.
+:::
+
+::: {.column width="33%"}
+### Avg Age
+
+[23]{style="font-size: 2.8em; color: #2E7D32; font-weight:700;"}
+
+The sample reflects a typical undergraduate-aged group.
+:::
+
+::: {.column width="33%"}
+### Avg Learning
+
+[4.83]{style="font-size: 2.8em; color: #2E7D32; font-weight:700;"}
+
+Students generally reported moderate-to-high learning.
+:::
+::::::
+
+<br>
+
+### Why this matters
+
+The learning measure is reliable (**α = 0.933**), so the composite score is appropriate for analyzing whether age is related to learning outcomes.
+
+------------------------------------------------------------------------
+
+## Sample Distributions
+
+::::: columns
+::: {.column width="50%"}
+### Age
+
+```{r}
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot(rq2_data, aes(x = age)) +
+  geom_histogram(bins = 20, fill = "#2E7D32", color = "white") +
+  labs(x = "Age", y = "Count") +
+  theme_minimal()
+```
+
+Most students fall between **18 and 25**, with a **right-skewed** distribution.
+:::
+
+::: {.column width="50%"}
+### Learning Score
+
+```{r}
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot(rq2_data, aes(x = learning_score)) +
+  geom_histogram(binwidth = 0.25, fill = "#2E7D32", color = "white") +
+  labs(x = "Learning Score", y = "Count") +
+  theme_minimal()
+```
+
+Scores cluster around **4 to 6**, suggesting **moderate to high** reported learning.
+:::
+:::::
+
+<br>
+
+### Key Takeaway
+
+The sample is mostly traditional college-aged students, and learning scores are concentrated in the mid-to-high range.
+
+------------------------------------------------------------------------
+
+## Age and Learning Relationship
+
+```{r}
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(rq2_data, aes(x = age, y = learning_score)) +
+  geom_point(alpha = 0.35, color = "gray50") +
+  geom_smooth(method = "lm", se = TRUE, color = "#2E7D32") +
+  labs(
+    title = "Age and Learning Score",
+    x = "Student Age",
+    y = "Learning Score"
+  ) +
+  theme_minimal()
+```
+
+<br>
+
+### Slight upward trend, but minimal impact
+
+## Modeling: Does Age Predict Learning?
+
+```{r}
+#| label: model
+#| include: false
+
+model_rq2 <- lm(learning_score ~ age, data = rq2_data)
+```
+
+::::: columns
+::: {.column width="50%"}
+### Model
+
+-   Linear regression
+-   Outcome: **learning_score**
+-   Predictor: **age**
+
+<br>
+
+### Why this model?
+
+Both variables are continuous, so regression tests whether age predicts learning.
+:::
+
+::: {.column width="50%"}
+### Key Results
+
+-   **Positive relationship**
+-   **Statistically significant** (p \< 0.05)
+-   **Very weak effect** (R² ≈ 0.006)
+:::
+:::::
+
+<br>
+
+[Age has a statistically significant but practically negligible effect on learning.]{style="color:#2E7D32; font-size:1.2em; font-weight:600;"}
+
+## Interpretation
+
+```{r}
+#| code-fold: true
+
+rq2_data |>
+  mutate(age_group = cut(
+    age,
+    breaks = seq(15, 60, by = 5),
+    include.lowest = TRUE,
+    right = FALSE
+  )) |>
+  group_by(age_group) |>
+  summarise(avg_learning = mean(learning_score, na.rm = TRUE)) |>
+  ggplot(aes(x = age_group, y = avg_learning, group = 1)) +
+  geom_line(color = "#C69214", linewidth = 1.2) +
+  geom_point(color = "#2E7D32", size = 3.5) +
+  labs(
+    title = "Average Learning by Age Group",
+    x = "Age Group",
+    y = "Average Learning Score"
+  ) +
+  theme_minimal()
+```
+
+Learning scores are fairly consistent across age groups, with a spike in the 45–50 group likely due to a small sample size, reinforcing that age has little practical impact on learning.
+
+## Conclusion
+
+### What did we learn?
+
+-   Age is **positively related** to learning
+-   The relationship is **statistically significant**
+
+<br>
+
+### So what?
+
+[Age does not meaningfully impact how much students learn.]{style="color:#2E7D32; font-size:1.4em; font-weight:700;"}
+
+# RQ3: Does the amount of learning from research participation differ across racial/ethnic groups?
+
+## Variables
+
+-   **DV:** **learning_score**. It's role is to be measured depending on IV, race, to see how much people of a certain race/ethnicity learned from research participation. It will be on the y-axis.
+-   **IV:** **race**. It's role is to affect the outcome of the DV and see how each race/ethnicity scored in order to see how much they learned from research participation.
+
+## Data Wrangling and Visualization
+
+Converting the "**race**" variable into a standard R factor.
+
+```{r}
+#| label: race-conversion-RQ3
+
+dataRQ3 <- data %>%
+  mutate(
+    # Converts 'race' labels into R factor levels.
+    race = as_factor(race), 
+    # Ensure 'learning_score' is a standard numeric vector.
+    learning_score = as.numeric(learning_score)
+  )
+```
+
+<br>
+
+:::::: columns
+::: {.column width="47.5%"}
+### Box Plot
+
+```{r}
+#| code-fold: true
+ggplot(data = dataRQ3, aes(x = race, y = learning_score, fill = race)) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.7) +
+  geom_jitter(width = 0.2, alpha = 0.5) + # This shows the individual student scores
+  labs(title = "Distribution of Learning Scores by Race/Ethnicity",
+       x = "Race",
+       y = "Learning Score") +
+  theme_minimal() +
+  guides(fill = "none")
+```
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="47.5%"}
+### Density Ridge Plot
+
+```{r}
+#| code-fold: true
+ggplot(data = dataRQ3, aes(x = learning_score, y = race, fill = race)) +
+  geom_density_ridges(alpha = 0.6) +
+  labs(title = "Learning Score Density by Race/Ethnicity",
+       x = "Learning Score",
+       y = "Race") +
+  theme_ridges() +
+  guides(fill = "none")
+```
+:::
+::::::
+
+## Summary
+
+The Boxplot shows the following:
+
+-   All of the groups, minus "Others," have medians of 5. This suggests that the level is the most "typical" amount of learning experience among the groups.
+
+-   Asians, Caucasians/Whites, and Hispanics/Latinos make up most of the respondents while African Americans/Blacks make up the least.
+
+-   Due to having the largest box, the African Americans/Blacks have the most varied scores.
+
+-   The majority of the scores hover between 4-6, meaning they likely answered "Neither Disagree Nor Agree," "Somewhat Agree," or "Agree" on most of the 5 variables.
+
+-   The overall average learning experience from research participation is consistently above average and does not vary significantly, meaning the students of different race/ethnicity all learned a, above average amount from research participation.
+
+<br>
+
+The Density Ridge Plot shows the following:
+
+-   The peaks represent the most common scores. The scores around the 5 range are the most common, meaning that 5 is the most common score across all races/ethnicities.
+
+-   The "African American or Black" range has two peaks, which means it has two common scores: around 5 and 6.
+
+-   Since the ranges and peaks line up almost perfectly, this shows that the scores across all races/ethnicities are mostly consistent and does not vary significantly.
+
+-   Like the boxplot, this plot shows that students of different race/ethnicity all learned a, above average amount from research participation
+
+# RQ4: Does the amount of learning from research participation differ by country of birth?
+
+## Reading Data
+
+```{r}
+#| label: data-loading-RQ4
+dataRQ4 <- read_sav("RPE - Combined-2019-12-19.sav")
+dataRQ4 <- dataRQ4 |> clean_names()
+dataRQ4
+```
+
+## Variables
+
+::::: columns
+::: {.column width="50%"}
+**Independent Variable**
+
+Student Country of Birth
+
+Operationalized by `country_born`
+
+Type of scale: Nominal
+:::
+
+::: {.column width="50%"}
+**Dependent Variable**
+
+Amount of learning from research participation
+
+Operationalized by the average of:
+
+`help_g_mr`, `help_g_mr_be`, `help_mktg_concept`, `learn_mktg_alot`, and `enhanced_mktg_know`
+
+Type of scale: Interval
+:::
+:::::
+
+## Data Wrangling
+
+### Var 1: Country of Birth
+
+```{r}
+#| label: wrangle-country-RQ4
+dataRQ4 <- dataRQ4 |>
+  mutate(
+    country_born_label = case_when(
+      country_born == 1 ~ "United States",
+      country_born == 2 ~ "Outside the United States",
+      TRUE ~ NA_character_
+    ),
+    country_born_label = factor(
+      country_born_label,
+      levels = c("United States", "Outside the United States")
+    )
+  )
+
+dataRQ4 |> count(country_born, country_born_label)
+```
+
+### Vars 2–6: Learning Items
+
+```{r}
+#| label: wrangle-learning-items-RQ4
+dataRQ4 |>
+  select(help_g_mr, help_g_mr_be, help_mktg_concept,
+         learn_mktg_alot, enhanced_mktg_know) |>
+  pivot_longer(everything(), names_to = "item", values_to = "score") |>
+  group_by(item) |>
+  summarise(
+    n    = sum(!is.na(score)),
+    mean = round(mean(score, na.rm = TRUE), 2),
+    sd   = round(sd(score, na.rm = TRUE), 2),
+    min  = min(score, na.rm = TRUE),
+    max  = max(score, na.rm = TRUE)
+  )
+```
+
+### Composite Learning Score
+
+```{r}
+#| label: composite-score-RQ4
+rq4_data <- dataRQ4 |>
+  select(country_born_label, help_g_mr, help_g_mr_be,
+         help_mktg_concept, learn_mktg_alot, enhanced_mktg_know) |>
+  filter(!is.na(country_born_label)) |>
+  na.omit() |>
+  mutate(
+    learn_score = (help_g_mr + help_g_mr_be + help_mktg_concept +
+                   learn_mktg_alot + enhanced_mktg_know) / 5
+  )
+
+glimpse(rq4_data)
+```
+
+## Data Visualization
+
+Compare average learning scores by student country of birth.
+
+```{r}
+#| label: visualization-RQ4
+#| code-fold: true
+rq4_data |>
+  group_by(country_born_label) |>
+  summarise(mean_score = mean(learn_score, na.rm = TRUE)) |>
+  ggplot(aes(x = country_born_label, y = mean_score)) +
+  geom_col(fill = "#ABD2F7") +
+  scale_y_continuous(limits = c(0, 7), breaks = 1:7) +
+  labs(
+    title = "Average Learning Score by Student Country of Birth",
+    x = "Country of Birth",
+    y = "Mean Learning Score (1–7)"
+  ) +
+  theme_minimal()
+```
+
+## Modeling
+
+### One-Way ANOVA
+
+```{r}
+#| label: modeling-RQ4
+model <- aov(learn_score ~ country_born_label, data = rq4_data)
+summary(model)
+```
+
+This test examines whether mean learning scores differ based on whether students were born in the United States or outside the United States.
+
+## Summary Findings
+
+```{r}
+#| label: summary-table-RQ4
+rq4_data |>
+  group_by(country_born_label) |>
+  summarise(
+    n          = n(),
+    mean_score = round(mean(learn_score), 2),
+    sd         = round(sd(learn_score), 2)
+  ) |>
+  arrange(desc(mean_score)) |>
+  kable(
+    col.names = c("Country of Birth", "n", "Mean Learning Score", "SD"),
+    caption   = "Learning Score by Student Country of Birth"
+  )
+```
+
+-   This research question examined whether students’ amount of learning from research participation differed by country of birth.
+-   The independent variable was `country_born`, which identifies whether the student was born in the United States or outside the United States.
+-   The dependent variable was `learn_score`, which was created by averaging five learning-related survey items.
+-   The visualization compares the average learning score between the two country-of-birth groups.
+-   The ANOVA model tests whether the difference in average learning scores is statistically meaningful.
+-   Overall, country of birth does not appear to strongly predict how much students learned from research participation.
+
+# RQ5: Does the amount of learning from research participation differ by Student Major?
+
+## Reading Data
+
+```{r}
+#| label: loading-data-RQ5
+dataRQ5 <- read_sav("RPE - Combined-2019-12-19.sav")
+dataRQ5 <- dataRQ5 |> clean_names()
+dataRQ5
+```
+
+------------------------------------------------------------------------
+
+## Variables
+
+::::: columns
+::: {.column width="50%"}
+**Independent Variable**
+
+-   Student Major
+-   Operationalized by `major` (10 categories)
+:::
+
+::: {.column width="50%"}
+**Dependent Variable**
+
+-   Amount of learning from research participation
+-   Operationalized by `help_g_mr`, `help_g_mr_be`, `help_mktg_concept`, `learn_mktg_alot`, and `enhanced_mktg_know`
+:::
+:::::
+
+------------------------------------------------------------------------
+
+## Data Wrangling
+
+### Var 1: Major
+
+```{r}
+#| label: wrangle-major
+dataRQ5 <- dataRQ5 |>
+  mutate(
+    major_label = case_when(
+      major == 1  ~ "Accounting",
+      major == 2  ~ "CIS",
+      major == 3  ~ "Finance",
+      major == 4  ~ "Intl Business",
+      major == 5  ~ "Management",
+      major == 6  ~ "Marketing",
+      major == 7  ~ "TOM",
+      major == 8  ~ "Engineering",
+      major == 9  ~ "Hospitality",
+      major == 10 ~ "Other",
+      TRUE        ~ NA_character_
+    ),
+    major_label = factor(major_label, levels = c(
+      "Accounting", "CIS", "Finance", "Intl Business",
+      "Management", "Marketing", "TOM",
+      "Engineering", "Hospitality", "Other"
+    ))
+  )
+
+dataRQ5 |> count(major, major_label)
+```
+
+------------------------------------------------------------------------
+
+### Vars 2–6: Learning Items & Composite Score
+
+```{r}
+#| label: wrangle-learning
+dataRQ5 |>
+  select(help_g_mr, help_g_mr_be, help_mktg_concept,
+         learn_mktg_alot, enhanced_mktg_know) |>
+  pivot_longer(everything(), names_to = "item", values_to = "score") |>
+  group_by(item) |>
+  summarise(
+    n    = sum(!is.na(score)),
+    mean = round(mean(score, na.rm = TRUE), 2),
+    sd   = round(sd(score, na.rm = TRUE), 2),
+    min  = min(score, na.rm = TRUE),
+    max  = max(score, na.rm = TRUE)
+  )
+```
+
+```{r}
+#| label: composite-score
+rq5_data <- dataRQ5 |>
+  select(major_label, help_g_mr, help_g_mr_be,
+         help_mktg_concept, learn_mktg_alot, enhanced_mktg_know) |>
+  filter(!is.na(major_label)) |>
+  na.omit() |>
+  mutate(
+    learn_score = (help_g_mr + help_g_mr_be + help_mktg_concept +
+                   learn_mktg_alot + enhanced_mktg_know) / 5
+  )
+
+glimpse(rq5_data)
+```
+
+------------------------------------------------------------------------
+
+## Data Visualization
+
+Compare learning scores by student major
+
+```{r}
+#| label: visualization
+#| code-fold: true
+rq5_data |>
+  group_by(major_label) |>
+  summarise(mean_score = mean(learn_score, na.rm = TRUE)) |>
+  ggplot(aes(x = reorder(major_label, -mean_score), y = mean_score)) +
+  geom_col(fill = "#ABD2F7") +
+  scale_y_continuous(limits = c(0, 7), breaks = 1:7) +
+  labs(
+    title = "Average Learning Score by Student Major",
+    x = "Student Major",
+    y = "Mean Learning Score (1–7)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+```
+
+------------------------------------------------------------------------
+
+## Modeling
+
+### One-Way ANOVA
+
+```{r}
+#| label: modeling-RQ5
+model <- aov(learn_score ~ major_label, data = rq5_data)
+summary(model)
+```
+
+This tests whether mean learning scores differ significantly across student majors.
+
+------------------------------------------------------------------------
+
+## Summary Findings (RQ5)
+
+```{r}
+#| label: summary-table
+rq5_data |>
+  group_by(major_label) |>
+  summarise(
+    n          = n(),
+    mean_score = round(mean(learn_score), 2),
+    sd         = round(sd(learn_score), 2)
+  ) |>
+  arrange(desc(mean_score)) |>
+  kable(
+    col.names = c("Major", "n", "Mean Learning Score", "SD"),
+    caption   = "Learning Score by Student Major (sorted by mean)"
+  )
+```
+
+-   Student major does not strongly predict how much students learn from research participation.
+-   Learning scores were similar across most majors.
+-   Marketing majors scored slightly higher, likely because the topic is more relevant to them.
+-   Engineering and Hospitality majors scored slightly lower, but differences were small.
+-   172 participants excluded due to missing `major` data.
+
+# Conclusion
+
+# Key Findings
+
+## For RQ1
+
+-   The perceived learning scale demonstrated high reliability (Cronbach’s α = .93).
+-   Both genders reported similar levels of learning from research participation:
+    -   Male: M = 4.78
+    -   Female: M = 4.87
+-   The difference in means was small and not statistically significant
+-   The confidence interval included zero, reinforcing no meaningful difference.
+-   Visual results showed substantial overlap between groups.
+
+## For RQ2
+
+-   Age is positively related to learning.
+-   The relationship is statistically significant but practically weak.
+
+## For RQ3
+
+-   The majority across all races/ethnicities have learned an above average amount.
+-   The amount of learning from research participation is very consistent across all races/ethnicities.
+
+## For RQ4
+
+-   Overall, the results showed that the learning scores were pretty similar for both groups.
+-   Students born in the U.S. and students born outside the U.S. didn’t -   show any big differences in how much they learned.
+-   The analysis also showed that country of birth wasn’t really a strong factor in predicting learning.
+-   So basically, it seems like students are able to learn from research participation no matter where they’re from.
+
+## For RQ5
+
+-   Student major does not strongly predict how much students learn.
+-   Learning scores were similar across most majors.
+-   Marketing majors scored slightly higher, likely because the topic is more relevant to them
+-   Engineering and Hospitality majors scored slightly lower
+-   But overall, the differences between majors were small
+
+# Implications for Businesses
+
+## For RQ1
+
+-   Research participation experiences appear equally effective across genders, suggesting broad applicability.
+-   Organizations can design standardized learning or training experiences without needing gender-specific adjustments.
+-   Resources can be allocated toward improving overall learning quality, rather than segmenting by gender.
+-   Emphasis should be placed on universal engagement strategies that enhance learning for all participants.
+-   Findings support inclusive program design, ensuring equal perceived value across demographic groups.
+
+## For RQ2
+
+-   Learning outcomes are not strongly driven by age or demographics.
+-   Programs can be designed to be effective across diverse student groups.
+-   Since age has little impact:
+    -   Focus on engagement and program design, not demographic targeting.
+    -   Prioritize improving the quality of the research participation experience.
+-   Enhancing how students interact with research may have a greater impact than who they are.
+
+## For RQ3
+
+-   Amount of learning is consistently above average across all races/ethnicities. Therefore, the same programs used by businesses should viable for people of all races/ethnicities.
+-   No group is at a disadvantage or has a disproportionate advantage. Everyone has equal opportunities and ability to understand.
+
+## For RQ4
+
+-   One takeaway is that businesses shouldn’t assume people from different countries will learn very differently in research or training.
+-   This means companies can design research studies that work for a wide range of people without changing everything based on background.
+-   It also suggests that learning from marketing research is pretty consistent across different groups.
+-   Because of that, businesses can focus more on making their research clear and easy to understand instead of worrying too much about country differences.
+-   Overall, this is helpful for companies that work with diverse audiences because it shows that one approach can still be effective.
+
+## For RQ5
+
+-   Students learn from research participation regardless of their major.
+-   Research programs don't need to be adjusted based on what students are studying.
+-   Focus on making the experience engaging and worthwhile for everyone, not on who's participating.
+
+# Appendix
+
+::: {style="text-align: center;"}
+Here are the charts and plots that we made, codes included.
+:::
+
+## For RQ1
+
+:::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+Gender Variable
+
+```{r}
+dataRQ1 |>
+  count(gender)
+
+# Create a new variable by re-categorizing gender variable by converting it to a factor with "Male"/"Female" labels
+
+dataRQ1 <- dataRQ1 |>
+  mutate(gender_cat = factor(gender, levels = c(1, 2), labels = c("Male", "Female")))
+
+dataRQ1 |> 
+  count(gender_cat)
+```
+:::
+::::
+
+:::: {.column width= "50%"}
+::: modern-card
+Learning by Gender
+
+```{r}
+#| code-fold: true
+
+dataRQ1 |>
+  ggplot(aes(x = gender_cat, y = learning_score, color = gender_cat)) +
+  geom_jitter(width = 0.15, alpha = 0.4) +
+  
+  # mean point
+  stat_summary(fun = mean, geom = "point", size = 4, color = "black") +
+  
+  # mean label
+  stat_summary(
+    fun = mean,
+    geom = "text",
+    aes(label = round(..y.., 2)),
+    vjust = -1,
+    color = "black"
+  ) +
+  
+  labs(
+    title = "Perceived Learning by Gender",
+    x = "Gender",
+    y = "Learning Score"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+:::
+::::
+::::::::
+
+## For RQ2
+
+:::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+Age Distribution
+
+```{r}
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot(rq2_data, aes(x = age)) +
+  geom_histogram(bins = 20, fill = "#2E7D32", color = "white") +
+  labs(x = "Age", y = "Count") +
+  theme_minimal()
+```
+:::
+::::
+
+:::: {.column width= "50%"}
+::: modern-card
+Learning Score Distribution
+
+```{r}
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot(rq2_data, aes(x = learning_score)) +
+  geom_histogram(binwidth = 0.25, fill = "#2E7D32", color = "white") +
+  labs(x = "Learning Score", y = "Count") +
+  theme_minimal()
+```
+:::
+::::
+
+:::: {.column width= "50%"}
+::: modern-card
+Age and Learning Relationship
+
+```{r}
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(rq2_data, aes(x = age, y = learning_score)) +
+  geom_point(alpha = 0.35, color = "gray50") +
+  geom_smooth(method = "lm", se = TRUE, color = "#2E7D32") +
+  labs(
+    title = "Age and Learning Score",
+    x = "Student Age",
+    y = "Learning Score"
+  ) +
+  theme_minimal()
+```
+:::
+::::
+
+:::: {.column width= "50%"}
+::: modern-card
+Interpretation
+
+```{r}
+#| code-fold: true
+
+rq2_data |>
+  mutate(age_group = cut(
+    age,
+    breaks = seq(15, 60, by = 5),
+    include.lowest = TRUE,
+    right = FALSE
+  )) |>
+  group_by(age_group) |>
+  summarise(avg_learning = mean(learning_score, na.rm = TRUE)) |>
+  ggplot(aes(x = age_group, y = avg_learning, group = 1)) +
+  geom_line(color = "#C69214", linewidth = 1.2) +
+  geom_point(color = "#2E7D32", size = 3.5) +
+  labs(
+    title = "Average Learning by Age Group",
+    x = "Age Group",
+    y = "Average Learning Score"
+  ) +
+  theme_minimal()
+```
+:::
+::::
+
+:::: {.column width= "50%"}
+::: modern-card
+Cronbach's Alpha
+
+```{r}
+#| echo: false
+
+tibble(
+  statistic = "Cronbach's alpha",
+  value = round(alpha_result$total$raw_alpha, 3)
+) |>
+  knitr::kable()
+```
+:::
+::::
+::::::::
+
+## For RQ3
+
+:::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+Box Plot
+
+```{r}
+#| code-fold: true
+ggplot(data = dataRQ3, aes(x = race, y = learning_score, fill = race)) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.7) +
+  geom_jitter(width = 0.2, alpha = 0.5) + # This shows the individual student scores
+  labs(title = "Distribution of Learning Scores by Race/Ethnicity",
+       x = "Race",
+       y = "Learning Score") +
+  theme_minimal() +
+  guides(fill = "none")
+```
+:::
+::::
+
+:::: {.column sidth="50%"}
+::: modern-card
+Density Ridge Plot
+
+```{r}
+#| code-fold: true
+ggplot(data = dataRQ3, aes(x = learning_score, y = race, fill = race)) +
+  geom_density_ridges(alpha = 0.6) +
+  labs(title = "Learning Score Density by Race/Ethnicity",
+       x = "Learning Score",
+       y = "Race") +
+  theme_ridges() +
+  guides(fill = "none")
+```
+:::
+::::
+::::::::
+
+## For RQ4
+
+:::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+Learning Scores-Country of Birth Visualization
+```{r}
+#| code-fold: true
+rq4_data |>
+  group_by(country_born_label) |>
+  summarise(mean_score = mean(learn_score, na.rm = TRUE)) |>
+  ggplot(aes(x = country_born_label, y = mean_score)) +
+  geom_col(fill = "#ABD2F7") +
+  scale_y_continuous(limits = c(0, 7), breaks = 1:7) +
+  labs(
+    title = "Average Learning Score by Student Country of Birth",
+    x = "Country of Birth",
+    y = "Mean Learning Score (1–7)"
+  ) +
+  theme_minimal()
+```
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+Findings Summary
+
+```{r}
+rq4_data |>
+  group_by(country_born_label) |>
+  summarise(
+    n          = n(),
+    mean_score = round(mean(learn_score), 2),
+    sd         = round(sd(learn_score), 2)
+  ) |>
+  arrange(desc(mean_score)) |>
+  kable(
+    col.names = c("Country of Birth", "n", "Mean Learning Score", "SD"),
+    caption   = "Learning Score by Student Country of Birth"
+  )
+```
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+One-Way ANOVA
+
+```{r}
+model <- aov(learn_score ~ country_born_label, data = rq4_data)
+summary(model)
+```
+:::
+::::
+::::::::
+
+## For RQ5
+
+:::::::: columns
+:::: {.column width="50%"}
+::: modern-card
+Learning Score-Student Major Visualization
+
+```{r}
+#| code-fold: true
+rq5_data |>
+  group_by(major_label) |>
+  summarise(mean_score = mean(learn_score, na.rm = TRUE)) |>
+  ggplot(aes(x = reorder(major_label, -mean_score), y = mean_score)) +
+  geom_col(fill = "#ABD2F7") +
+  scale_y_continuous(limits = c(0, 7), breaks = 1:7) +
+  labs(
+    title = "Average Learning Score by Student Major",
+    x = "Student Major",
+    y = "Mean Learning Score (1–7)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+```
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+Findings Summary
+
+```{r}
+#| code-fold: true
+rq5_data |>
+  group_by(major_label) |>
+  summarise(
+    n          = n(),
+    mean_score = round(mean(learn_score), 2),
+    sd         = round(sd(learn_score), 2)
+  ) |>
+  arrange(desc(mean_score)) |>
+  kable(
+    col.names = c("Major", "n", "Mean Learning Score", "SD"),
+    caption   = "Learning Score by Student Major (sorted by mean)"
+  )
+```
+
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+Variable: Major
+
+```{r}
+#| code-fold: true
+dataRQ5 <- dataRQ5 |>
+  mutate(
+    major_label = case_when(
+      major == 1  ~ "Accounting",
+      major == 2  ~ "CIS",
+      major == 3  ~ "Finance",
+      major == 4  ~ "Intl Business",
+      major == 5  ~ "Management",
+      major == 6  ~ "Marketing",
+      major == 7  ~ "TOM",
+      major == 8  ~ "Engineering",
+      major == 9  ~ "Hospitality",
+      major == 10 ~ "Other",
+      TRUE        ~ NA_character_
+    ),
+    major_label = factor(major_label, levels = c(
+      "Accounting", "CIS", "Finance", "Intl Business",
+      "Management", "Marketing", "TOM",
+      "Engineering", "Hospitality", "Other"
+    ))
+  )
+
+dataRQ5 |> count(major, major_label)
+```
+:::
+::::
+
+:::: {.column width="50%"}
+::: modern-card
+One-Way ANOVA
+
+```{r}
+model <- aov(learn_score ~ major_label, data = rq5_data)
+summary(model)
+```
+:::
+::::
+::::::::
