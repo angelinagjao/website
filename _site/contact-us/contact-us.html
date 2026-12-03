@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../images/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -66,15 +67,27 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<!-- Google Tag Manager -->
+<!-- Google Tag Manager
+     Paste your real container ID in place of GTM-XXXXXXX below, then
+     uncomment this block. Until then the tag stays off so the site is
+     not calling Google with an ID that is not yours.
+
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-123ABC78');</script>
-<!-- End Google Tag Manager -->
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+-->
 
 
+<meta property="og:title" content="Contact Us – Angelina Jao">
+<meta property="og:description" content="Marketing Management student at Cal Poly Pomona. Mobile marketing, digital strategy, and analytics projects.">
+<meta property="og:image" content="https://angelinagjao.github.io/website/contact-us/images/og-card.png">
+<meta property="og:site_name" content="Angelina Jao">
+<meta name="twitter:title" content="Contact Us – Angelina Jao">
+<meta name="twitter:description" content="Marketing Management student at Cal Poly Pomona. Mobile marketing, digital strategy, and analytics projects.">
+<meta name="twitter:image" content="https://angelinagjao.github.io/website/contact-us/images/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed">
@@ -126,9 +139,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-123ABC78" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript)
+     Paste your real container ID in place of GTM-XXXXXXX, then uncomment.
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -244,7 +260,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
+      var filterRegex = new RegExp("https:\/\/angelinagjao\.github\.io\/website");
     var isInternal = (href) => {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
