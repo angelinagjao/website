@@ -1,59 +1,10 @@
 [
   {
-    "objectID": "marketing-analytics.html",
-    "href": "marketing-analytics.html",
-    "title": "Marketing Analytics",
+    "objectID": "listings/04-Prifina Mobile Marketing Strategy.html",
+    "href": "listings/04-Prifina Mobile Marketing Strategy.html",
+    "title": "Prifina Mobile Marketing Strategy",
     "section": "",
-    "text": "Below are selected projects that highlight my experience applying marketing analytics and strategic research to real-world challenges. These projects reflect my ability to combine data analysis, business research, and strategic thinking to inform decisions and drive results."
-  },
-  {
-    "objectID": "marketing-analytics.html#what-youll-find",
-    "href": "marketing-analytics.html#what-youll-find",
-    "title": "Marketing Analytics",
-    "section": "What You’ll Find",
-    "text": "What You’ll Find\n\nResearch & Survey Analysis: Using data to uncover insights about student behavior and wellbeing.\nStrategic Business Analysis: Evaluating companies through environmental scanning, SWOT, and competitive research.\nData Visualization: Turning raw datasets into clear visuals using R and ggplot2.\nCollaborative Projects: Working in teams to analyze real data and publish findings."
-  },
-  {
-    "objectID": "contact-us/thank-you.html",
-    "href": "contact-us/thank-you.html",
-    "title": "Thank you",
-    "section": "",
-    "text": "Form submitted."
-  },
-  {
-    "objectID": "index.html#about-me",
-    "href": "index.html#about-me",
-    "title": "Hi, I’m Angelina Jao",
-    "section": "About Me",
-    "text": "About Me\nI am currently working towards a Marketing Management degree from California State Polytechnic University, Pomona."
-  },
-  {
-    "objectID": "index.html#lets-connect",
-    "href": "index.html#lets-connect",
-    "title": "Hi, I’m Angelina Jao",
-    "section": "Let’s Connect",
-    "text": "Let’s Connect\nYou can email me or connect on LinkedIn.\n\nWelcome to my portfolio."
-  },
-  {
-    "objectID": "resume/Resume.html",
-    "href": "resume/Resume.html",
-    "title": "Education",
-    "section": "",
-    "text": "Education\n\n\n# A tibble: 1 × 5\n  what                                                  when   with  where why  \n  &lt;chr&gt;                                                 &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;lis&gt;\n1 B.S. in Business Administration, Marketing Management Aug 2… Coll… Cali… &lt;chr&gt;\n\n\nGPA: 3.3 | Dean’s List: Fall 2025\nRelevant Coursework: Principles of Marketing Management, Management Information Systems, Operations Management, Applied Business Communication, Marketing Analysis, Organizational Behavior\n\n\nWork Experience\n\n\n# A tibble: 2 × 5\n  what       when                      with                         where why   \n  &lt;chr&gt;      &lt;chr&gt;                     &lt;chr&gt;                        &lt;chr&gt; &lt;list&gt;\n1 Shift Lead May 2023 -- Present       Chick-fil-A | City of Indus… &lt;NA&gt;  &lt;list&gt;\n2 Cashier    July 2022 -- January 2025 Chicken Now | West Covina, … &lt;NA&gt;  &lt;list&gt;\n\n\n\n\nUniversity Projects\n\n\n# A tibble: 3 × 5\n  what                                                  when  with  where why   \n  &lt;chr&gt;                                                 &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;list&gt;\n1 Student Outcomes and Equity Data Analysis | Data Ana… Jan … IBM … &lt;NA&gt;  &lt;list&gt;\n2 Corporate Analysis Team Project | Project Lead and E… Sep … IBM … &lt;NA&gt;  &lt;list&gt;\n3 Socio-Economic Data Analysis and Stakeholder Advocac… Aug … BUS … &lt;NA&gt;  &lt;list&gt;"
-  },
-  {
-    "objectID": "listings/02-JPMorgan Chase Interim Management Report.html",
-    "href": "listings/02-JPMorgan Chase Interim Management Report.html",
-    "title": "JPMorgan Chase Interim Management Report",
-    "section": "",
-    "text": "Overview\nThis group management report provided a comprehensive analysis of JPMorgan Chase, covering its general and specific environmental factors, internal operations, and strategic positioning. Sections included technological advances, industry regulations, competitor analysis, leadership, and a full SWOT analysis with actionable recommendations.\n\n\n\n\nLearning Outcomes\n\nConduct a full internal and external environmental analysis of a major corporation.\nEvaluate competitive positioning using frameworks like SWOT.\nAssess leadership style and its impact on organizational culture.\nIdentify strategic opportunities and threats in the financial services industry.\nDevelop practical, evidence-based business recommendations.\n\n\n\n\nKey Skills Gained\n\nEnvironmental and competitor analysis\nStrategic management frameworks\nBusiness research and source evaluation\nSWOT analysis\nCollaborative report writing"
-  },
-  {
-    "objectID": "listings/03-Research Participation Data Analysis.html",
-    "href": "listings/03-Research Participation Data Analysis.html",
-    "title": "Research Participation Data Analysis",
-    "section": "",
-    "text": "Overview\nThis collaborative group project analyzed research participation data using R and SPSS. The team cleaned and wrangled the dataset, built visualizations with ggplot2, and published the final report as a Quarto document to GitHub Pages. The project was completed as part of a marketing analytics course at Cal Poly Pomona.\n\n\n\n\nLearning Outcomes\n\nClean and prepare real-world survey data for analysis.\nBuild and interpret visualizations using ggplot2.\nCollaborate on a data project with defined team roles.\nPublish a reproducible report using Quarto and GitHub Pages.\nDraw marketing insights from participation pattern data.\n\n\n\n\nKey Skills Gained\n\nR and ggplot2\nData wrangling\nQuarto report publishing\nGitHub Pages deployment\nTeam-based data analysis"
+    "text": "Overview\nThis team project developed an upper-funnel mobile marketing plan for Prifina, a personal AI and digital twin company built around the idea that individuals should control their own data. My team owned the messaging channel (SMS, RCS, and OTT platforms) and built the opt-in flows, message sequences, and consent management the strategy runs on, then showed how messaging hands off to email, social, and mobile-enabled print. The plan was written as an executive pitch for Prifina’s leadership.\n\n\n\n\nLearning Outcomes\n\nBuild a channel-specific mobile strategy for a real client and defend it.\nApply the regulations governing messaging, including TCPA, CTIA guidelines, and 10DLC registration.\nTreat consent and privacy as a brand strength rather than a compliance checkbox.\nMap a customer journey across awareness, consideration, and conversion.\nSet KPIs and a budget against sourced industry benchmarks.\n\n\n\n\nKey Skills Gained\n\nMobile messaging strategy (SMS, RCS, OTT)\nOpt-in and consent management\nRegulatory compliance research\nCustomer journey mapping\nCross-channel campaign integration"
   },
   {
     "objectID": "listings/01-Student Financial Stress & Mental Health Analysis.html",
@@ -63,11 +14,32 @@
     "text": "Overview\nThis group research project investigated the relationship between financial insecurity and mental health among Cal Poly Pomona students. Using a quantitative survey from a BUS1010 class, the team analyzed responses to identify patterns in stress, depression, and financial burden, then proposed campus-level recommendations aligned with the UN Sustainable Development Goal of ending poverty.\n\n\n\n\nLearning Outcomes\n\nAnalyze survey data to identify trends in student wellbeing.\nConnect financial insecurity to measurable mental health outcomes.\nDevelop evidence-based recommendations for institutional change.\nCommunicate research findings in a structured academic format.\nAlign research with global sustainability frameworks.\n\n\n\n\nKey Skills Gained\n\nSurvey design and data collection\nQuantitative data analysis\nAcademic research and citation\nTeam collaboration\nPolicy and recommendation writing"
   },
   {
+    "objectID": "listings/05-Innovation Brew Works Digital Strategy.html",
+    "href": "listings/05-Innovation Brew Works Digital Strategy.html",
+    "title": "Innovation Brew Works Digital Strategy",
+    "section": "",
+    "text": "Overview\nThis team project built a digital marketing strategy for Innovation Brew Works, a brewpub on the Cal Poly Pomona campus. I owned the current state analysis and market research: auditing the business across eight digital channels, benchmarking four local competitors, and defining the customer segments and positioning the rest of the strategy was built on. The team’s recommendations centered on fixing mobile ordering, with one-year targets for online pickup, email list growth, and review ratings.\n\n\n\n\nLearning Outcomes\n\nAudit a real business across website, SEO, social, email, reviews, and paid channels.\nBenchmark competitors on digital presence and content consistency.\nDefine distinct customer segments and select a primary target market.\nRead analytics data to locate where users drop out of a conversion funnel.\nTie channel recommendations to measurable one-year targets.\n\n\n\n\nKey Skills Gained\n\nDigital channel auditing\nGoogle Analytics (GA4)\nCompetitive benchmarking\nSegmentation and positioning\nLocal market and industry research"
+  },
+  {
     "objectID": "strategic-marketing.html",
     "href": "strategic-marketing.html",
     "title": "Strategic Marketing",
     "section": "",
     "text": "Below are selected projects that showcase my work in strategic marketing, campaign development, and brand management. These examples highlight how I apply leadership, data-informed decision making, and creative direction to drive marketing success."
+  },
+  {
+    "objectID": "strategic-marketing.html#prifina-mobile-marketing-strategy-mobile-marketing-ibm-3292",
+    "href": "strategic-marketing.html#prifina-mobile-marketing-strategy-mobile-marketing-ibm-3292",
+    "title": "Strategic Marketing",
+    "section": "Prifina Mobile Marketing Strategy — Mobile Marketing — IBM 3292",
+    "text": "Prifina Mobile Marketing Strategy — Mobile Marketing — IBM 3292\nMy team built an upper-funnel mobile marketing plan for Prifina, a personal AI and digital twin company whose entire product rests on people controlling their own data. We owned the messaging channel across SMS, RCS, and OTT platforms. Because the client sells privacy, consent could not be treated as a checkbox, so the opt-in design became the center of the strategy rather than an afterthought. I coordinated the team’s sections and the plan was written as an executive pitch to Prifina’s leadership.\nSkills Demonstrated:\n\nChannel Strategy: Mapped where SMS, RCS, and OTT messaging each fit for a brand building awareness rather than chasing conversions.\nCompliance & Consent: Applied TCPA, CTIA guidelines, and 10DLC registration requirements to the opt-in and opt-out flows.\nCustomer Journey Design: Built the journey across awareness, consideration, and conversion, with defined handoffs to email, social, and mobile-enabled print.\nMeasurement Planning: Set KPIs and targets against sourced industry benchmarks, plus the budget and trade-offs behind them."
+  },
+  {
+    "objectID": "strategic-marketing.html#innovation-brew-works-digital-strategy-e-marketing-ibm-4032",
+    "href": "strategic-marketing.html#innovation-brew-works-digital-strategy-e-marketing-ibm-4032",
+    "title": "Strategic Marketing",
+    "section": "Innovation Brew Works Digital Strategy — E-Marketing — IBM 4032",
+    "text": "Innovation Brew Works Digital Strategy — E-Marketing — IBM 4032\nFor this project my team built a digital marketing strategy for Innovation Brew Works, the brewpub on the Cal Poly Pomona campus. I owned the current state analysis and market research. I audited the business across eight digital channels, benchmarked four local competitors, and defined the segments and positioning the rest of the strategy was built on. The analytics showed roughly 69% of traffic arriving on mobile while almost nobody completed a purchase, which became the argument for fixing mobile ordering.\nSkills Demonstrated:\n\nDigital Audit: Reviewed website, SEO, Instagram, Facebook, YouTube, email, reviews, and paid channels, then ranked each from strongest to weakest.\nCompetitive Benchmarking: Compared four local competitors on website usability, email capture, social consistency, and unique selling proposition.\nSegmentation & Positioning: Defined distinct customer segments, selected the primary target market, and positioned the brand on campus identity and student pricing.\nAnalytics Interpretation: Used Google Analytics funnel and device data to locate where users dropped off and what to fix first."
   },
   {
     "objectID": "strategic-marketing.html#socio-economic-data-analysis-stakeholder-advocacy-bus-1010",
@@ -140,10 +112,66 @@
     "text": "Volunteer Experience\nVolunteer | Vejar Elementary School | Walnut, CA\n\nSupported children with disabilities through hands-on activities encouraging communication, learning, and confidence in an inclusive environment.\nDeveloped interpersonal and leadership skills by assisting program staff and helping children complete tasks and group activities.\n\nVolunteer | Community Beach Cleanup | Laguna Beach, CA\n\nParticipated in organized cleanup events, managing waste-collection logistics and contributing to local environmental sustainability efforts.\nCollaborated with volunteers to maintain a clean and safe public space, strengthening teamwork and environmental awareness."
   },
   {
+    "objectID": "contact-us/thank-you.html",
+    "href": "contact-us/thank-you.html",
+    "title": "Thank you",
+    "section": "",
+    "text": "Form submitted."
+  },
+  {
+    "objectID": "marketing-analytics.html",
+    "href": "marketing-analytics.html",
+    "title": "Marketing Analytics",
+    "section": "",
+    "text": "Below are selected projects that highlight my experience applying marketing analytics and strategic research to real-world challenges. These projects reflect my ability to combine data analysis, business research, and strategic thinking to inform decisions and drive results."
+  },
+  {
+    "objectID": "marketing-analytics.html#what-youll-find",
+    "href": "marketing-analytics.html#what-youll-find",
+    "title": "Marketing Analytics",
+    "section": "What You’ll Find",
+    "text": "What You’ll Find\n\nResearch & Survey Analysis: Using data to uncover insights about student behavior and wellbeing.\nStrategic Business Analysis: Evaluating companies through environmental scanning, SWOT, and competitive research.\nData Visualization: Turning raw datasets into clear visuals using R and ggplot2.\nCollaborative Projects: Working in teams to analyze real data and publish findings."
+  },
+  {
     "objectID": "contact-us/contact-us.html",
     "href": "contact-us/contact-us.html",
     "title": "Contact Us",
     "section": "",
     "text": "Template"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Hi, I’m Angelina Jao",
+    "section": "About Me",
+    "text": "About Me\nI am currently working towards a Marketing Management degree from California State Polytechnic University, Pomona."
+  },
+  {
+    "objectID": "index.html#lets-connect",
+    "href": "index.html#lets-connect",
+    "title": "Hi, I’m Angelina Jao",
+    "section": "Let’s Connect",
+    "text": "Let’s Connect\nYou can email me or connect on LinkedIn.\n\nWelcome to my portfolio."
+  },
+  {
+    "objectID": "listings/02-JPMorgan Chase Interim Management Report.html",
+    "href": "listings/02-JPMorgan Chase Interim Management Report.html",
+    "title": "JPMorgan Chase Interim Management Report",
+    "section": "",
+    "text": "Overview\nThis group management report provided a comprehensive analysis of JPMorgan Chase, covering its general and specific environmental factors, internal operations, and strategic positioning. Sections included technological advances, industry regulations, competitor analysis, leadership, and a full SWOT analysis with actionable recommendations.\n\n\n\n\nLearning Outcomes\n\nConduct a full internal and external environmental analysis of a major corporation.\nEvaluate competitive positioning using frameworks like SWOT.\nAssess leadership style and its impact on organizational culture.\nIdentify strategic opportunities and threats in the financial services industry.\nDevelop practical, evidence-based business recommendations.\n\n\n\n\nKey Skills Gained\n\nEnvironmental and competitor analysis\nStrategic management frameworks\nBusiness research and source evaluation\nSWOT analysis\nCollaborative report writing"
+  },
+  {
+    "objectID": "listings/03-Research Participation Data Analysis.html",
+    "href": "listings/03-Research Participation Data Analysis.html",
+    "title": "Research Participation Data Analysis",
+    "section": "",
+    "text": "Overview\nThis collaborative group project analyzed research participation data using R and SPSS. The team cleaned and wrangled the dataset, built visualizations with ggplot2, and published the final report as a Quarto document to GitHub Pages. The project was completed as part of a marketing analytics course at Cal Poly Pomona.\n\n\n\n\nLearning Outcomes\n\nClean and prepare real-world survey data for analysis.\nBuild and interpret visualizations using ggplot2.\nCollaborate on a data project with defined team roles.\nPublish a reproducible report using Quarto and GitHub Pages.\nDraw marketing insights from participation pattern data.\n\n\n\n\nKey Skills Gained\n\nR and ggplot2\nData wrangling\nQuarto report publishing\nGitHub Pages deployment\nTeam-based data analysis"
+  },
+  {
+    "objectID": "listings/06-Argentina Market Entry Strategy.html",
+    "href": "listings/06-Argentina Market Entry Strategy.html",
+    "title": "Argentina Market Entry Strategy",
+    "section": "",
+    "text": "Overview\nThis team project developed a global marketing strategy for a mid-priced everyday comfort sneaker entering the Argentine apparel and footwear market. I researched the macro-environment, covering the economic, political, legal, and cultural factors that shape how a foreign brand can operate there, and translated those findings into the constraints and recommendations the team built its entry strategy and positioning around.\n\n\n\n\nLearning Outcomes\n\nAssess a foreign market’s economic, political, legal, and cultural conditions.\nIdentify how macro-environment factors constrain market entry decisions.\nAdapt product positioning and pricing to a non-U.S. consumer.\nBuild a market entry recommendation from country-level research.\nPresent international strategy findings to a business audience.\n\n\n\n\nKey Skills Gained\n\nInternational market research\nMacro-environment (PESTEL) analysis\nMarket entry strategy\nCross-cultural positioning\nCountry risk assessment"
   }
 ]

@@ -1,8 +1,8 @@
 ---
 title: "Argentina Market Entry Strategy"
 image: "https://placehold.co/600x400?text=Argentina+Market+Entry"
-categories: [International Marketing, Market Entry, Macro-Environment, Positioning]
-index: 6
+categories: [International Marketing, Market Entry]
+index: 4
 ---
 
 #### **Overview**
