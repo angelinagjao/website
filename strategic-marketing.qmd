@@ -4,6 +4,32 @@ title: "Strategic Marketing"
 
 Below are selected projects that showcase my work in strategic marketing, campaign development, and brand management. These examples highlight how I apply leadership, data-informed decision making, and creative direction to drive marketing success.
 
+## Prifina Mobile Marketing Strategy — Mobile Marketing — IBM 3292
+
+My team built an upper-funnel mobile marketing plan for Prifina, a personal AI and digital twin company whose entire product rests on people controlling their own data. We owned the messaging channel across SMS, RCS, and OTT platforms. Because the client sells privacy, consent could not be treated as a checkbox, so the opt-in design became the center of the strategy rather than an afterthought. I coordinated the team's sections and the plan was written as an executive pitch to Prifina's leadership.
+
+**Skills Demonstrated:**
+
+- **Channel Strategy:** Mapped where SMS, RCS, and OTT messaging each fit for a brand building awareness rather than chasing conversions.
+- **Compliance & Consent:** Applied TCPA, CTIA guidelines, and 10DLC registration requirements to the opt-in and opt-out flows.
+- **Customer Journey Design:** Built the journey across awareness, consideration, and conversion, with defined handoffs to email, social, and mobile-enabled print.
+- **Measurement Planning:** Set KPIs and targets against sourced industry benchmarks, plus the budget and trade-offs behind them.
+
+---
+
+## Innovation Brew Works Digital Strategy — E-Marketing — IBM 4032
+
+For this project my team built a digital marketing strategy for Innovation Brew Works, the brewpub on the Cal Poly Pomona campus. I owned the current state analysis and market research. I audited the business across eight digital channels, benchmarked four local competitors, and defined the segments and positioning the rest of the strategy was built on. The analytics showed roughly 69% of traffic arriving on mobile while almost nobody completed a purchase, which became the argument for fixing mobile ordering.
+
+**Skills Demonstrated:**
+
+- **Digital Audit:** Reviewed website, SEO, Instagram, Facebook, YouTube, email, reviews, and paid channels, then ranked each from strongest to weakest.
+- **Competitive Benchmarking:** Compared four local competitors on website usability, email capture, social consistency, and unique selling proposition.
+- **Segmentation & Positioning:** Defined distinct customer segments, selected the primary target market, and positioned the brand on campus identity and student pricing.
+- **Analytics Interpretation:** Used Google Analytics funnel and device data to locate where users dropped off and what to fix first.
+
+---
+
 ## Socio-Economic Data Analysis & Stakeholder Advocacy — BUS 1010
 
 In this project, I led a cross-functional research initiative to quantify the correlation between financial insecurity and academic performance at Cal Poly Pomona. From survey design to stakeholder presentation, I managed the full lifecycle of the campaign, aligning findings with institutional objectives and actionable recommendations.
