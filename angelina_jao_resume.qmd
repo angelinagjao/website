@@ -153,6 +153,8 @@ GPA: 3.43 | Dean's List: Spring 2025, Fall 2025, Spring 2026
 - Analyzed technology trends, industry regulations, and competitive factors affecting JPMorgan Chase and delivered SWOT-based strategic recommendations; team report scored 95% and presentation 100%.
 - Coordinated a 5-person virtual team and produced a video presentation for a non-technical audience.
 
+[View the presentation](data/JPMorganChase_Team25.html)
+
 ---
 
 **Student Financial Stress & Mental Health Analysis** &emsp; *Fall 2023*  
