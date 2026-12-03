@@ -26,3 +26,8 @@ This team project built a digital marketing strategy for Innovation Brew Works, 
 - Local market and industry research
 :::
 :::
+
+#### **View the Deck**
+<iframe src="../files/innovation-brew-works-digital-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](../files/innovation-brew-works-digital-strategy.pdf)

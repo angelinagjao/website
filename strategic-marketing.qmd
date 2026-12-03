@@ -15,6 +15,11 @@ My team built an upper-funnel mobile marketing plan for Prifina, a personal AI a
 - **Customer Journey Design:** Built the journey across awareness, consideration, and conversion, with defined handoffs to email, social, and mobile-enabled print.
 - **Measurement Planning:** Set KPIs and targets against sourced industry benchmarks, plus the budget and trade-offs behind them.
 
+
+<iframe src="files/prifina-messaging-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](files/prifina-messaging-strategy.pdf)
+
 ---
 
 ## Innovation Brew Works Digital Strategy — E-Marketing — IBM 4032
@@ -27,6 +32,11 @@ For this project my team built a digital marketing strategy for Innovation Brew 
 - **Competitive Benchmarking:** Compared four local competitors on website usability, email capture, social consistency, and unique selling proposition.
 - **Segmentation & Positioning:** Defined distinct customer segments, selected the primary target market, and positioned the brand on campus identity and student pricing.
 - **Analytics Interpretation:** Used Google Analytics funnel and device data to locate where users dropped off and what to fix first.
+
+
+<iframe src="files/innovation-brew-works-digital-strategy.pdf" width="100%" height="620px" style="border:1px solid #CFBAB0; border-radius:8px;"></iframe>
+
+[Download the full deck (PDF)](files/innovation-brew-works-digital-strategy.pdf)
 
 ---
 
